@@ -21,7 +21,11 @@ Every route serves over both IPv4 and IPv6, `http://zuhair.fi` 301s to HTTPS,
 `http://www.zuhair.fi` 301s to the apex, `mzuhairkhan.github.io` 301s to the apex, and the
 Zoner MX records are intact.
 
-### One item outstanding: the `www` certificate
+### Resolved: the `www` certificate (checked 10 Nov 2026)
+
+GitHub now reports `https_certificate.domains` as `["zuhair.fi","www.zuhair.fi"]`, state `approved`, expiring 2026-12-30, and `https://www.zuhair.fi` 301s to the apex. The notes below are kept as history.
+
+### History: the `www` certificate
 
 The Let's Encrypt certificate covers **only the apex**:
 
@@ -137,7 +141,9 @@ in its contact line, so it needs no further edit for the domain move.
 > no `/Encrypt` key in the raw file or in the inflated object streams, and the previous CV
 > triggers the identical error — it is a parser quirk with pdfTeX output.
 
-### 0.6 Confirm the crawler policy — *your call, still open*
+### 0.6 Confirm the crawler policy — ✅ done (Nov 2026)
+
+`OAI-SearchBot` and `PerplexityBot` are now allowed; training crawlers stay blocked. The original note follows.
 
 `public/robots.txt` blocks `GPTBot`, `ClaudeBot`, `PerplexityBot`, `OAI-SearchBot`,
 `Google-Extended`, and others. That is a legitimate choice, but note the trade-off:
@@ -443,36 +449,17 @@ Worth doing in the first week, none of it blocking:
   via Zoner), submit `https://zuhair.fi/sitemap-index.xml`.
 - **Update your links** — LinkedIn, GitHub profile, ORCID, Google Scholar, and the CV
   itself all still point at the old address or none at all.
-- **Set the repo homepage** — `gh repo edit --homepage https://zuhair.fi`.
-- **Add a LICENSE** — the repo is public with no license, which means nobody may legally
-  reuse the code, and your written content has no stated terms. MIT for the code plus
-  CC BY-NC for the writing is a common split for a portfolio.
-- **Add a README** — the repo is your most-visited GitHub page after this launch.
+
+Done in Dec 2026: repo homepage, LICENSE, README, Cloudflare Web Analytics.
 
 ### Known gaps in the tooling
 
-Measured against the standards in your global `CLAUDE.md`, this project is missing:
-
-- **No test suite at all** — there is no test framework, and CI runs only `astro check`.
-  For a static site the highest-value coverage is a link checker (internal links, no stale
-  domains) and a build-output smoke test.
-- **No CHANGELOG enforcement** — `CHANGELOG.md` is well maintained, but nothing in CI
-  blocks a PR that fails to update it.
-- **No formatter, linter, or pre-commit hooks** — no Prettier, no ESLint, no Husky.
-- **No Dependabot or vulnerability scanning.**
+- **No CHANGELOG enforcement** in CI.
+- **No formatter, linter, or pre-commit hooks.**
 
 ### Content still open
 
-From `CONTENT-CHECKLIST.md`, still outstanding at launch:
-
 - Poster-session talk not yet added to `src/data/talks.ts`.
-- `/thumbs/unction.png` reuses the generic quantum-multiplier graphic.
-- Several experience and leadership detail pages have no photos, and the VTT and Pico
-  entries are marked **⚠ verify** — wording that was drafted, not confirmed by you.
-
-The checklist also still lists the Bachelor's thesis body as placeholder text. That is
-**out of date** — `src/content/papers/bachelors-thesis.md` has the real abstract and
-results. Tick that box.
 
 ---
 

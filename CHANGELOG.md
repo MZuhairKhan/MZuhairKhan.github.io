@@ -8,6 +8,14 @@ so everything to date is grouped under _Unreleased_.
 
 ### Added
 
+- **Recent updates** list on the homepage (`src/data/updates.ts`), a plain dated list after About.
+- **Deep Dive 2026: PrinSys Challenge** (1st Place): card and its own page, with the team photo. The earlier win is now titled Deep Dive 2024.
+- **Tests**: `npm test` runs `test/site.test.mjs` against `dist/` (internal links, stale host, closed roles, Deep Dive 2026, page photos, robots, hero, visitor counting). CI runs check, build and test on pull requests too; Dependabot covers npm and Actions.
+- **Latin font subsets** (~38 KB each) for the four CMU Serif faces, preloaded in place of the full files (~436 KB to ~77 KB); the full files remain as fallback for any other character.
+- Optional `heroImage` on leadership entries, and the detail-page side column is used only for up to two photos.
+- **Visitor counting** with Cloudflare Web Analytics (no cookies), with a one-line note in the footer.
+- **Photos** at the top of the AaltoAI and Aalto Quantum Journal Club pages.
+- **LICENSE** (MIT for the code only) and a short **README**.
 - **Brand book** ([`BRAND.md`](BRAND.md)): the design-system reference — palette, the green **Z** mark, Computer Modern type and scale, spacing/surfaces, components, motion, voice, do/don'ts, and a file map — so future additions stay on-brand.
 - **Image lightbox**: detail-page figures, project/paper thumbnails, in-content images, and the QSilver/QBronze diplomas now open enlarged (but not full-screen) in an in-page overlay instead of a new tab — dismissed by the close button, a backdrop click, or Escape, with the page scroll locked while open. Credly certification badges keep linking out to their verification pages.
 - **Hero**: a value-proposition line, an "open to…" availability badge with a live (pulsing) indicator, and a clear **Get in touch** primary call-to-action.
@@ -31,6 +39,11 @@ so everything to date is grouped under _Unreleased_.
 
 ### Changed
 
+- **AaltoAI and Aalto Quantum Journal Club roles closed** (both end Dec 2026), in the site and the CV.
+- **Photo credits** now also show on award pages, not only on the cards.
+- **Lifeline Data Engineer role closed** (Jun 2026 – Sep 2026), in the site, Harbor project, bio and CV; `cv.pdf` rebuilt (two pages, ~270 KB).
+- **Search**: `OAI-SearchBot` and `PerplexityBot` are no longer blocked; training crawlers still are.
+- **Unslop polish** (see BRAND.md §12): no "Hello, I'm" eyebrow; hero shows two buttons with LinkedIn and GitHub as text links and the profile pills as one line; section headings and badges in sentence case; cards no longer lift on hover; sections, cards and skill bars no longer animate on scroll; the hero no longer scales on scroll; the scroll-progress bar is gone. The green glow and pulsing dots are unchanged.
 - **Mobile nav drawer flattened to a single column.** It was rendering the group label in a left column and that group's links in a right one, spread down the whole viewport. Cause was CSS specificity: `.nav-links > li` sets `display:flex` at (0,1,1), which out-ranks the mobile override `.nav-group { display:block }` at (0,1,0) — media queries add no specificity — so each trigger stayed laid out beside its own menu. The drawer now drops the Background / Showcase / Recognition headers entirely (they exist to keep the *desktop* bar short) and lists all eleven destinations flat. Two further fixes fell out of measuring it: rows were ~22px tall, well under the 44px touch-target minimum, and `ul li { margin-bottom: 8px }` from `global.css` — a prose-list rule — was applying twice over in the drawer, giving 52px steps inside a former group and 60px across one. Rows are now a uniform 44px with an even 44px rhythm. Desktop is untouched.
 
 - **Site moved to the `zuhair.fi` domain.** `astro.config.mjs`'s `site` drives the canonical URLs, sitemap, `og:url`, and the JSON-LD `Person.url`, so that is the substantive change; three further places hardcoded the old host as a fallback or literal text ([`rss.xml.ts`](src/pages/rss.xml.ts), [`robots.txt`](public/robots.txt), [`generate-og.mjs`](scripts/generate-og.mjs)), plus the [`BRAND.md`](BRAND.md) intro. Added [`public/CNAME`](public/CNAME) — it lives in `public/` so every build re-emits it; setting the custom domain only in GitHub's web UI means the next Actions deploy silently reverts the site to `mzuhairkhan.github.io`. Verified: 27 sitemap entries on the new host (every page except `/404`, which Astro excludes by design), zero stale references anywhere in `dist/`.
@@ -107,5 +120,4 @@ so everything to date is grouped under _Unreleased_.
 
 ### Known follow-ups
 
-- Compress `public/cv.pdf` (~6 MB) — needs Ghostscript locally.
 - Astro 7.0.0 (major) is available for a future upgrade; would also clear the esbuild advisory.
