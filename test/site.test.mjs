@@ -42,6 +42,13 @@ test('internal links and assets resolve', () => {
   assert.deepEqual([...missing], []);
 });
 
+test('Lifeline Data Engineer role is closed', () => {
+  const home = read('index.html');
+  assert.ok(home.includes('Jun 2026 – Sep 2026'), 'role should end Sep 2026');
+  const roleBlock = home.slice(home.indexOf('Data Engineer'), home.indexOf('Data Engineer') + 600);
+  assert.ok(!roleBlock.includes('Present'), 'role must not be marked Present');
+});
+
 test('hero has exactly two buttons', () => {
   const home = read('index.html');
   const actions = home.match(/<div class="hero-actions[^>]*>([\s\S]*?)<\/div>/);
