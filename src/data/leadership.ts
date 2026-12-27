@@ -21,6 +21,8 @@ export type LeadershipEntry = {
   slug?: string;
   /** Lead write-up on the detail page. Separate paragraphs with a blank line. */
   detail?: string;
+  /** Full-width image at the top of the detail page. */
+  heroImage?: LeadershipImage;
   /** Photographs shown on the detail page. */
   images?: LeadershipImage[];
   /** Related on-site or external links shown on the detail page. */
@@ -32,14 +34,18 @@ export const leadership: LeadershipEntry[] = [
     role: 'Vice Chair',
     org: 'AaltoAI',
     orgUrl: 'https://www.aaltoai.com',
-    period: 'Jun 2026 – Present',
+    period: 'Jun 2026 – Dec 2026',
     logo: '/logos/aaltoai.png',
     slug: 'aaltoai-vice-chair',
+    heroImage: {
+      src: '/leadership/aaltoai-event.jpg',
+      alt: 'People laughing in the audience at an AaltoAI event',
+      caption: 'At an AaltoAI event.',
+    },
     bullets: [
-      'Vice Chair of AaltoAI, an AI-focused student community at Aalto University, from June 2026.',
+      'Vice Chair of AaltoAI, an AI-focused student community at Aalto University.',
+      'Worked on events, workshops and hackathons, brought in partners and speakers, and helped run the association.',
     ],
-    detail:
-      'I serve as Vice Chair of AaltoAI, an AI-focused student community at Aalto University, from June 2026.',
     images: [],
     links: [{ label: 'AaltoAI', url: 'https://www.aaltoai.com' }],
   },
@@ -47,15 +53,20 @@ export const leadership: LeadershipEntry[] = [
     role: 'Founder & Organiser',
     org: 'Aalto Quantum Journal Club',
     orgUrl: 'https://www.linkedin.com/company/aqjc/',
-    period: 'Oct 2024 – Present',
+    period: 'Oct 2024 – Dec 2026',
     logo: '/logos/aqjc.png',
     slug: 'aalto-quantum-journal-club',
+    heroImage: {
+      src: '/leadership/aqjc-session.jpg',
+      alt: 'A journal club session: a presenter beside a screen showing a paper, with members seated around the tables',
+      caption: 'A journal club session.',
+    },
     bullets: [
-      'Founded and single-handedly run the Aalto Quantum Journal Club, a student-focused reading group at Aalto University exploring quantum technology fundamentals.',
-      'Curate paper selections, facilitate discussions, and grow community participation.',
+      'Founded the Aalto Quantum Journal Club, a student-focused reading group at Aalto University exploring quantum technology fundamentals, and ran it single-handedly.',
+      'Curated the papers, facilitated the discussions and grew participation.',
     ],
     detail:
-      'I founded the Aalto Quantum Journal Club and run it single-handedly — a student-focused reading group at Aalto University for exploring the fundamentals of quantum technology. Each session I curate the paper selection, facilitate the discussion, and have grown participation from the ground up.',
+      'I founded the Aalto Quantum Journal Club, a student-focused reading group at Aalto University for exploring the fundamentals of quantum technology, and ran it single-handedly from October 2024 to December 2026. For each session I curated the paper selection and facilitated the discussion, and I grew participation from the ground up. I handed it over at the end of 2026, and others are continuing it.',
     images: [],
     links: [{ label: 'AQJC on LinkedIn', url: 'https://www.linkedin.com/company/aqjc/' }],
   },

@@ -63,6 +63,21 @@ test('Deep Dive 2026 has its own page with the photo credit, linked from the hom
   assert.ok(page.includes('Photo: Mimir'));
 });
 
+test('AaltoAI and journal club roles end in December 2026', () => {
+  const home = read('index.html');
+  const start = home.indexOf('id="leadership"');
+  const section = home.slice(start, home.indexOf('</section>', start));
+  assert.ok(section.includes('Jun 2026 – Dec 2026'), 'AaltoAI should end Dec 2026');
+  assert.ok(section.includes('Oct 2024 – Dec 2026'), 'journal club should end Dec 2026');
+  assert.ok(!section.includes('Present'), 'no leadership role should be current');
+});
+
+test('leadership pages open with a photo', () => {
+  for (const slug of ['aaltoai-vice-chair', 'aalto-quantum-journal-club']) {
+    assert.match(read(`leadership/${slug}/index.html`), /<figure class="role-hero"[^>]*>\s*<img src="\/leadership\//, slug);
+  }
+});
+
 test('hero has exactly two buttons', () => {
   const home = read('index.html');
   const actions = home.match(/<div class="hero-actions[^>]*>([\s\S]*?)<\/div>/);
