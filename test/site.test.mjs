@@ -78,6 +78,14 @@ test('leadership pages open with a photo', () => {
   }
 });
 
+test('robots.txt allows answer-engine bots and blocks training bots', () => {
+  const robots = readFileSync(path.join(dist, 'robots.txt'), 'utf8');
+  assert.ok(!/User-agent: OAI-SearchBot\s+Disallow: \//.test(robots));
+  assert.ok(!/User-agent: PerplexityBot\s+Disallow: \//.test(robots));
+  assert.ok(/User-agent: GPTBot\s+Disallow: \//.test(robots));
+  assert.ok(/User-agent: ClaudeBot\s+Disallow: \//.test(robots));
+});
+
 test('hero has exactly two buttons', () => {
   const home = read('index.html');
   const actions = home.match(/<div class="hero-actions[^>]*>([\s\S]*?)<\/div>/);
