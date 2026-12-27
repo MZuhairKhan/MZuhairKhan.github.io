@@ -43,9 +43,24 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
+    id: 'mimir-deepdive-2026',
+    org: 'Mimir',
+    title: 'Deep Dive 2026: PrinSys Challenge',
+    url: 'https://www.joinmimir.org/deepdive',
+    result: '1st Place',
+    description:
+      "Won the PrinSys challenge at Mimir's Deep Dive 2026 (30–31 October), a 24-hour competition where student teams build a commercialisation strategy for a real research project alongside its researchers and VC investors.",
+    image: '/awards/deep-dive-2026.jpg',
+    imageCredit: 'Photo: Mimir',
+    imageCreditUrl: 'https://www.joinmimir.org/deepdive',
+    slug: 'mimir-deep-dive-2026',
+    detail:
+      "I won the PrinSys challenge at Mimir's Deep Dive 2026 as part of team Deeper Dive. PrinSys is an Aalto University research project developing a leak-detection tape that works without batteries or maintenance.\n\nDeep Dive gives student teams 24 hours to build a commercialisation strategy for a real research project, working directly with its researchers and experienced VC investors. It ran on 30–31 October at VALO Hotel & Work in Helsinki. Our strategy covered the business model and pricing, and the go-to-market plan.",
+  },
+  {
     id: 'mimir-deepdive',
     org: 'Mimir',
-    title: 'Deep Dive Commercialisation Competition',
+    title: 'Deep Dive 2024: Commercialisation Competition',
     url: 'https://www.joinmimir.org/deepdive',
     result: '1st Place',
     description:

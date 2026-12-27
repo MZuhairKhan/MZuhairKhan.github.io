@@ -49,6 +49,20 @@ test('Lifeline Data Engineer role is closed', () => {
   assert.ok(!roleBlock.includes('Present'), 'role must not be marked Present');
 });
 
+test('Deep Dive 2026 win is listed on the homepage', () => {
+  const home = read('index.html');
+  assert.ok(home.includes('Deep Dive 2026'));
+  assert.ok(home.includes('PrinSys'));
+});
+
+test('Deep Dive 2026 has its own page with the photo credit, linked from the homepage', () => {
+  assert.ok(read('index.html').includes('href="/awards/mimir-deep-dive-2026"'));
+  const page = read('awards/mimir-deep-dive-2026/index.html');
+  assert.match(page, /<figure class="role-hero"[^>]*>\s*<img src="\/awards\//);
+  assert.ok(page.includes('Deeper Dive'));
+  assert.ok(page.includes('Photo: Mimir'));
+});
+
 test('hero has exactly two buttons', () => {
   const home = read('index.html');
   const actions = home.match(/<div class="hero-actions[^>]*>([\s\S]*?)<\/div>/);
