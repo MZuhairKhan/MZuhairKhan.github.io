@@ -1,0 +1,43 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
+
+const dist = 'dist';
+
+function htmlFiles(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) return htmlFiles(full);
+    return full.endsWith('.html') ? [full] : [];
+  });
+}
+
+const read = (rel) => readFileSync(path.join(dist, rel), 'utf8');
+const pages = htmlFiles(dist);
+
+test('build output exists', () => {
+  assert.ok(pages.length > 20, `expected built pages, found ${pages.length}`);
+});
+
+test('no stale github.io host in the build', () => {
+  for (const file of pages) {
+    assert.ok(!readFileSync(file, 'utf8').includes('mzuhairkhan.github.io'), file);
+  }
+});
+
+test('internal links and assets resolve', () => {
+  const missing = new Set();
+  for (const file of pages) {
+    const html = readFileSync(file, 'utf8');
+    for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+      const target = decodeURIComponent(m[1]);
+      if (target.startsWith('//')) continue;
+      const candidates = [target, `${target}.html`, path.join(target, 'index.html')];
+      if (!candidates.some((c) => existsSync(path.join(dist, c)) && statSync(path.join(dist, c)).isFile())) {
+        missing.add(`${target} (from ${file})`);
+      }
+    }
+  }
+  assert.deepEqual([...missing], []);
+});
