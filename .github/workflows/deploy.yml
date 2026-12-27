@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   check:
-    name: Type check
+    name: Check, build and test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,10 +31,15 @@ jobs:
         run: npm ci
       - name: Run astro check
         run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Run tests
+        run: npm test
 
   build:
-    name: Build
+    name: Build and upload
     needs: check
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -47,6 +53,7 @@ jobs:
   deploy:
     name: Deploy
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

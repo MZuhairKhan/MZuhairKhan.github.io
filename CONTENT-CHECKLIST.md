@@ -14,19 +14,20 @@ Every role/award below has a dedicated `…/<slug>` page. For each stub you can:
 
 ### Experience — data: `src/data/experience.ts` · photos → `public/experience/`
 
-- [ ] **Data Engineer** — `/experience/lifeline-data-engineer` — photos: _none_ · detail: drafted (expand if you like)
+- [ ] **Data Engineer** — `/experience/lifeline-data-engineer` — ended Sep 2026 · photos: _none_ · detail: drafted (expand if you like)
 - [ ] **Trainee · Harbor by AaltoES** — `/experience/lifeline-trainee` — photos: _none_ · detail: drafted (expand if you like)
-- [ ] **Research Trainee · VTT** — `/experience/vtt-research-trainee` — photos: ✅ Q50 launch · detail: drafted **⚠ verify**
-- [ ] **Research Assistant · Pico Group** — `/experience/pico-research-assistant` — photos: _none_ · detail: drafted **⚠ verify**
+- [x] **Research Trainee · VTT** — `/experience/vtt-research-trainee` — photos: ✅ Q50 launch · detail: ✅ confirmed Dec 2026
+- [x] **Research Assistant · Pico Group** — `/experience/pico-research-assistant` — photos: ✅ ×2 · detail: ✅ confirmed Dec 2026
 
 ### Leadership — data: `src/data/leadership.ts` · photos → `public/leadership/`
 
-- [ ] **Founder & Organiser · Aalto Quantum Journal Club** — `/leadership/aalto-quantum-journal-club` — photos: _none_ · detail: seed paragraph (expand?)
-- [ ] **Vice Chair · AaltoAI** — `/leadership/aaltoai-vice-chair` — photos: _none_ · detail: thin (one line — flesh out once the role is underway)
+- [x] **Founder & Organiser · Aalto Quantum Journal Club** — `/leadership/aalto-quantum-journal-club` — ended Dec 2026 · photos: ✅ session · detail: ✅
+- [ ] **Vice Chair · AaltoAI** — `/leadership/aaltoai-vice-chair` — ended Dec 2026 · photos: ✅ event · detail: two bullets (add event names or numbers if you like)
 
 ### Awards — data: `src/data/achievements.ts` · photos → `public/awards/`
 
-- [ ] **Deep Dive · Mimir** — `/awards/mimir-deep-dive` — photos: ✅ ×2 (win + presenting) · detail: ✅
+- [x] **Deep Dive 2026 · PrinSys** — `/awards/mimir-deep-dive-2026` — photos: ✅ team · detail: ✅
+- [ ] **Deep Dive 2024 · Mimir** — `/awards/mimir-deep-dive` — photos: ✅ ×2 (win + presenting) · detail: ✅
 - [ ] **Dash Hackathon 2023** — `/awards/dash-hackathon-2023` — photos: ✅ ×1 (stage) · detail: ✅
 
 > To give any other award its own stub: add `slug`, `detail`, and `images` to its entry in
@@ -39,10 +40,8 @@ Every role/award below has a dedicated `…/<slug>` page. For each stub you can:
 - [ ] **Poster session** (talks) — not added yet (no details). When ready, add it to `src/data/talks.ts`
   (id, venue, event, title, role, description, date, location, an `image` in `public/thumbs/`, links) and
   tell me which experience role it relates to so I can cross-link it.
-- [ ] **Bachelor's thesis body** — `src/content/papers/bachelors-thesis.md` still has placeholder text
-  ("Replace this body with the actual thesis abstract…"). Add the real abstract + key results.
-- [ ] **Unction thumbnail** — `/thumbs/unction.png` reuses the generic Quantum-Multiplier circuit graphic.
-  Replace with a real screenshot/diagram if you have one.
+- [x] **Bachelor's thesis body** — real abstract and results are in place.
+- [x] **Unction thumbnail** — now the Junction Quantum Hack banner.
 
 ## 3. Project logos (event/hackathon cards)
 
@@ -76,3 +75,5 @@ drop a square PNG/SVG in `public/logos/` and tell me, or I'll wire it:
 - [x] IBM Quantum Challenge — "Verify on Credly" link.
 - [x] Harbor logo nested under Lifeline; Pico penguin nested under Aalto.
 - [x] Company/award logos sit on the page background (no white card).
+
+- [x] **AaltoAI and Aalto Quantum Journal Club photos** — one each, Dec 2026. To add more, use `heroImage` and `images` in `src/data/leadership.ts` (hero plus at most six, captioned with event and date). Originals in `Reference/photos/`, resized to ~1600 px.

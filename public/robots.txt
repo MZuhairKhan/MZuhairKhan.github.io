@@ -1,11 +1,9 @@
-# AI / LLM training and scraping crawlers — blocked
+# AI training and scraping crawlers — blocked. OAI-SearchBot and PerplexityBot
+# (answer-engine crawlers that cite sources) are deliberately allowed.
 User-agent: GPTBot
 Disallow: /
 
 User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: OAI-SearchBot
 Disallow: /
 
 User-agent: ClaudeBot
@@ -21,9 +19,6 @@ User-agent: CCBot
 Disallow: /
 
 User-agent: Google-Extended
-Disallow: /
-
-User-agent: PerplexityBot
 Disallow: /
 
 User-agent: Bytespider

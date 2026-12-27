@@ -7,7 +7,6 @@ import portrait from '../assets/profile.png';
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-text">
-      <p class="hero-eyebrow">Hello, I'm</p>
       <h1 class="hero-name">{profile.fullName}</h1>
       <p class="hero-tagline">{profile.tagline}</p>
       <p class="hero-pitch">{profile.pitch}</p>
@@ -17,21 +16,13 @@ import portrait from '../assets/profile.png';
         <span class="hero-available"><span class="dot" aria-hidden="true"></span> {profile.availability}</span>
       </p>
 
-      <ul class="hero-profile">
-        {profile.profile.map((item) => <li>{item}</li>)}
-      </ul>
+      <p class="hero-profile">{profile.profile.join(' · ')}</p>
 
       <div class="hero-actions">
         <a class="button" href="#contact">Get in touch</a>
-        <a class="button button-ghost" href={profile.cvUrl} target="_blank" rel="noopener">
-          Download CV
-        </a>
-        <a class="button button-ghost" href={profile.links.linkedin} target="_blank" rel="noopener">
-          LinkedIn
-        </a>
-        <a class="button button-ghost" href={profile.links.github} target="_blank" rel="noopener">
-          GitHub
-        </a>
+        <a class="button button-ghost" href={profile.cvUrl} target="_blank" rel="noopener">Download CV</a>
+        <a class="hero-link" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="hero-link" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
 
@@ -111,17 +102,6 @@ import portrait from '../assets/profile.png';
     grid-template-columns: 1fr auto;
     gap: var(--space-12);
     align-items: center;
-    transform-origin: center;
-    will-change: transform;
-  }
-  .hero-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-accent-dark);
-    margin: 0 0 var(--space-2) 0;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
   }
   .hero-name {
     margin: 0 0 var(--space-3) 0;
@@ -189,28 +169,21 @@ import portrait from '../assets/profile.png';
     }
   }
   .hero-profile {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-6) 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-  .hero-profile li {
     font-family: var(--font-sans);
-    font-size: 0.85rem;
-    background: var(--color-tag-bg);
-    border: 1px solid var(--color-tag-border);
-    color: var(--color-accent-dark);
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    font-weight: 500;
-    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-soft);
+    margin: 0 0 var(--space-6) 0;
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
+  }
+  .hero-link {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
   }
   .hero-photo-wrap {
     flex-shrink: 0;

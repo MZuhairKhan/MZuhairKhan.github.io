@@ -39,7 +39,7 @@ export const experience: ExperienceEntry[] = [
     role: 'Data Engineer',
     org: 'Lifeline Ventures',
     orgUrl: 'https://lifelineventures.com',
-    period: 'Jun 2026 – Present',
+    period: 'Jun 2026 – Sep 2026',
     logo: '/logos/lifeline.png',
     slug: 'lifeline-data-engineer',
     heroImage: {
@@ -47,10 +47,10 @@ export const experience: ExperienceEntry[] = [
       alt: 'Mohammad Zuhair Khan at Lifeline Ventures',
     },
     bullets: [
-      'Continuing at Lifeline Ventures as a Data Engineer, extending the AWS data-warehouse pipelines and the reporting/fund-monitoring automation built during the Harbor project.',
+      'Continued at Lifeline Ventures as a Data Engineer, extending the AWS data-warehouse pipelines and the reporting/fund-monitoring automation built during the Harbor project.',
     ],
     detail:
-      "I build and maintain the data and automation layer for an early-stage venture-capital fund. As the firm centralises its data into a new AWS warehouse, I build the automation on top — turning live data into faster, more accurate quarterly reviews and fund monitoring, with far less manual work.\n\nThe work runs across three strands. Quarterly-review automation: self-contained, quarter-toggleable fund sheets fed straight from the warehouse that reproduce every reported figure exactly, with a single control to switch quarter across both funds and validation against real spreadsheet recalculation. Fund modelling and monitoring: dashboards that put actual fund performance side by side with the planned portfolio models, built directly from the data lake so targets and reality stay aligned. Data architecture and roadmap: a map of the data landscape end to end, the gaps within it, and a plan for further automation — including where AI use-cases fit fund operations. I also built a Slack bot that reviews investment documents against the firm's templates and flags deviations inside the team's workflow.",
+      "I built and maintained the data and automation layer for an early-stage venture-capital fund. As the firm centralised its data into a new AWS warehouse, I built the automation on top — turning live data into faster, more accurate quarterly reviews and fund monitoring, with far less manual work.\n\nThe work ran across three strands. Quarterly-review automation: self-contained, quarter-toggleable fund sheets fed straight from the warehouse that reproduce every reported figure exactly, with a single control to switch quarter across both funds and validation against real spreadsheet recalculation. Fund modelling and monitoring: dashboards that put actual fund performance side by side with the planned portfolio models, built directly from the data lake so targets and reality stay aligned. Data architecture and roadmap: a map of the data landscape end to end, the gaps within it, and a plan for further automation — including where AI use-cases fit fund operations. I also built a Slack bot that reviews investment documents against the firm's templates and flags deviations inside the team's workflow.",
     images: [],
   },
   {

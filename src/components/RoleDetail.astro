@@ -75,7 +75,7 @@ const paragraphs = detail.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
       </header>
 
       {(bullets.length > 0 || paragraphs.length > 0 || images.length > 0) && (
-        <div class:list={['role-body', { 'has-aside': images.length > 0 && (bullets.length > 0 || paragraphs.length > 0) }]}>
+        <div class:list={['role-body', { 'has-aside': images.length > 0 && images.length <= 2 && (bullets.length > 0 || paragraphs.length > 0) }]}>
           {(bullets.length > 0 || paragraphs.length > 0) && (
             <div class="role-maincol">
               {bullets.length > 0 && (

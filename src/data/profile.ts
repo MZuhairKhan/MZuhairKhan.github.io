@@ -5,7 +5,7 @@ export const profile = {
   tagline: "Master's Student in Engineering Physics at Aalto University",
   pitch:
     'I build across quantum computing and agentic AI, and like taking research the last mile to something real.',
-  availability: 'Open to research collaborations and deep-tech opportunities.',
+  availability: 'Open to research collaborations and deep-tech opportunities',
   location: 'Espoo, Finland',
   email: 'khanmohammadzuhair@gmail.com',
   cvUrl: '/cv.pdf',
@@ -25,7 +25,7 @@ export const profile = {
   about:
     'Interested in quantum technology, agentic AI, mathematical optimisation and all things deep tech.',
   bio:
-    "I'm Zuhair, from Dhaka, Bangladesh, and a fascination with quantum physics is what brought me to Aalto University, where I'm now a Master's student in Engineering Physics. I like working across the whole quantum stack, from benchmarking real hardware to the software that runs on it, and these days just as much on agentic AI and data, which I am currently working on in Lifeline Ventures. What I enjoy most is taking research the last mile into something real, from winning a commercialisation competition to founding Aalto's quantum journal club, and I try to learn something new every day.",
+    "I'm Zuhair, from Dhaka, Bangladesh, and a fascination with quantum physics is what brought me to Aalto University, where I'm now a Master's student in Engineering Physics. I like working across the whole quantum stack, from benchmarking real hardware to the software that runs on it, and these days just as much on agentic AI and data, most recently at Lifeline Ventures. What I enjoy most is taking research the last mile into something real, from winning a commercialisation competition twice to founding Aalto's quantum journal club, and I try to learn something new every day.",
   quotes: [
     { text: 'In science, there are no shortcuts to truth.' },
     { text: "Tomorrow, I'll be perfect.", author: 'Dave Stieb' },
