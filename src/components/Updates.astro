@@ -1,0 +1,57 @@
+---
+import { updates } from '../data/updates';
+
+const fmt = (ym: string): string =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<section id="updates" class="updates">
+  <div class="container">
+    <h2 class="updates-title">Recent updates</h2>
+    <ul class="updates-list">
+      {
+        updates.map((u) => (
+          <li>
+            <time datetime={u.date}>{fmt(u.date)}</time>
+            {u.href ? <a href={u.href}>{u.text}</a> : <span>{u.text}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .updates {
+    padding: 0 0 var(--space-8);
+  }
+  .updates-title {
+    font-size: 1.125rem;
+    margin: 0 0 var(--space-3);
+  }
+  .updates-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 52rem;
+  }
+  .updates-list li {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--color-border-soft);
+    font-size: 0.9375rem;
+  }
+  .updates-list time {
+    color: var(--color-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 640px) {
+    .updates-list li {
+      grid-template-columns: 5rem 1fr;
+      gap: var(--space-3);
+    }
+  }
+</style>

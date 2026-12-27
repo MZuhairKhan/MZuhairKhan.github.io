@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
+import Updates from '../components/Updates.astro';
 import Experience from '../components/Experience.astro';
 import Publications from '../components/Publications.astro';
 import ProjectsHome from '../components/ProjectsHome.astro';
@@ -19,6 +20,7 @@ const description = `${profile.fullName} — ${profile.tagline}. ${profile.about
 <BaseLayout description={description}>
   <Hero />
   <About />
+  <Updates />
   {/* Background — the record: studied, worked, led. Education leads because the
       About paragraph ends on the Master's, and because Experience is by far the
       tallest section (~1360px) — behind it, Education fell three screens down. */}
