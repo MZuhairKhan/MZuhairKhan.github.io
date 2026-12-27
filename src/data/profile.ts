@@ -5,7 +5,7 @@ export const profile = {
   tagline: "Master's Student in Engineering Physics at Aalto University",
   pitch:
     'I build across quantum computing and agentic AI, and like taking research the last mile to something real.',
-  availability: 'Open to research collaborations and deep-tech opportunities.',
+  availability: 'Open to research collaborations and deep-tech opportunities',
   location: 'Espoo, Finland',
   email: 'khanmohammadzuhair@gmail.com',
   cvUrl: '/cv.pdf',

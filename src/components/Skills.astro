@@ -27,7 +27,7 @@ import SkillBar from './SkillBar.astro';
         <p class="cefr-note muted small">CEFR proficiency levels.</p>
 
         <div class="skills-set">
-          <h3 class="skills-subtitle">Skill Set</h3>
+          <h3 class="skills-subtitle">Skill set</h3>
           <div class="skill-chips">
             {skillSet.map((s) => <span class="skill-chip">{s}</span>)}
           </div>
@@ -46,10 +46,8 @@ import SkillBar from './SkillBar.astro';
   }
   .skills-subtitle {
     font-family: var(--font-sans);
-    font-size: 0.85rem;
+    font-size: 1rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-soft);
     margin: 0 0 var(--space-4) 0;
   }

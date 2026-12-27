@@ -242,20 +242,6 @@ code {
   padding-top: 6rem;
 }
 
-/* Scroll-reveal: sections fade/slide in as they enter the viewport.
-   The hidden initial state is applied only when JS adds .reveal-on to <html>
-   (and only when the user has not requested reduced motion), so no-JS and
-   reduced-motion visitors always see fully-visible content. */
-.reveal-on .section {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-.reveal-on .section.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* Hero entrance: the eyebrow, name, tagline, pitch, meta, pills, actions and
    portrait fade and rise in sequence on first load — one orchestrated moment. */
 .reveal-on .hero .hero-text > *,
@@ -276,58 +262,11 @@ code {
 .reveal-on .hero.is-visible .hero-text > *:nth-child(4) { transition-delay: 0.26s; }
 .reveal-on .hero.is-visible .hero-text > *:nth-child(5) { transition-delay: 0.33s; }
 .reveal-on .hero.is-visible .hero-text > *:nth-child(6) { transition-delay: 0.40s; }
-.reveal-on .hero.is-visible .hero-text > *:nth-child(7) { transition-delay: 0.47s; }
-
-/* Skill bars fill from empty when the Skills section scrolls into view. */
-.reveal-on #skills:not(.is-visible) .skill-fill {
-  width: 0;
-}
-.reveal-on #skills.is-visible .skillbar:nth-of-type(2) .skill-fill { transition-delay: 0.05s; }
-.reveal-on #skills.is-visible .skillbar:nth-of-type(3) .skill-fill { transition-delay: 0.1s; }
-.reveal-on #skills.is-visible .skillbar:nth-of-type(4) .skill-fill { transition-delay: 0.15s; }
-.reveal-on #skills.is-visible .skillbar:nth-of-type(5) .skill-fill { transition-delay: 0.2s; }
-.reveal-on #skills.is-visible .skillbar:nth-of-type(6) .skill-fill { transition-delay: 0.25s; }
-
-/* Staggered cascade: repeating items (cards, timeline entries) rise in sequence
-   as their section reveals, for a livelier scroll-in than a single block fade. */
-.reveal-on :is(.card-row, .card-grid, .papers-grid) > *,
-.reveal-on .timeline > .entry {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-.reveal-on .section.is-visible :is(.card-row, .card-grid, .papers-grid) > *,
-.reveal-on .section.is-visible .timeline > .entry {
-  opacity: 1;
-  transform: none;
-}
-.reveal-on .section.is-visible :is(.card-row, .card-grid, .papers-grid) > *:nth-child(2),
-.reveal-on .section.is-visible .timeline > .entry:nth-child(2) {
-  transition-delay: 0.05s;
-}
-.reveal-on .section.is-visible :is(.card-row, .card-grid, .papers-grid) > *:nth-child(3),
-.reveal-on .section.is-visible .timeline > .entry:nth-child(3) {
-  transition-delay: 0.1s;
-}
-.reveal-on .section.is-visible :is(.card-row, .card-grid, .papers-grid) > *:nth-child(4),
-.reveal-on .section.is-visible .timeline > .entry:nth-child(4) {
-  transition-delay: 0.15s;
-}
-.reveal-on .section.is-visible :is(.card-row, .card-grid, .papers-grid) > *:nth-child(5),
-.reveal-on .section.is-visible .timeline > .entry:nth-child(5) {
-  transition-delay: 0.2s;
-}
-.reveal-on .section.is-visible :is(.card-row, .card-grid, .papers-grid) > *:nth-child(n + 6),
-.reveal-on .section.is-visible .timeline > .entry:nth-child(n + 6) {
-  transition-delay: 0.25s;
-}
 
 .section-title {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  font-size: 1.0625rem;
+  font-weight: 700;
   color: var(--color-accent-dark);
   margin: 0 0 var(--space-6) 0;
   padding-bottom: var(--space-2);
@@ -748,7 +687,6 @@ main:focus {
   .skip-link,
   .hero-actions,
   .contact-buttons,
-  .scroll-progress,
   .back-to-top {
     display: none !important;
   }

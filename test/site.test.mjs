@@ -41,3 +41,15 @@ test('internal links and assets resolve', () => {
   }
   assert.deepEqual([...missing], []);
 });
+
+test('hero has exactly two buttons', () => {
+  const home = read('index.html');
+  const actions = home.match(/<div class="hero-actions[^>]*>([\s\S]*?)<\/div>/);
+  assert.ok(actions, 'hero actions block missing');
+  const buttons = actions[1].match(/class="[^"]*\bbutton\b[^"]*"/g) ?? [];
+  assert.equal(buttons.length, 2);
+});
+
+test('hero has no greeting eyebrow', () => {
+  assert.ok(!read('index.html').includes("Hello, I'm"));
+});

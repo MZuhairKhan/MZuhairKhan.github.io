@@ -89,7 +89,7 @@ Token stacks: `--font-serif` / `--font-sans` = `'CMU Serif', Georgia, 'Times New
 | --- | --- | --- |
 | `h1` (hero) | `clamp(2rem, 4vw, 2.75rem)` / 700 | `letter-spacing: -0.02em` |
 | `h2` | `1.75rem` / 600 | |
-| `.section-title` (eyebrow) | `0.8125rem` / 600, uppercase | `letter-spacing: 0.16em`, green, short green underline — the section "kicker" |
+| `.section-title` | `1.0625rem` / 700, sentence case | Green, short green underline — the section heading |
 | `.section-title--feature` | `clamp(1.5rem, 3vw, 1.85rem)` / 700 | Dark serif headline for the **one** featured section (Work) |
 | `.entry-title` | `1.2rem` / 700 | Timeline entry titles |
 | `.entry-role-title` | `1.08rem` / 700 | Sub-roles |
@@ -122,13 +122,13 @@ Reuse these rather than inventing new patterns. (File in parentheses.)
 - **Cards** — white, thin border, warm rest shadow, hover lift + green border; two-line title min-height keeps rows aligned. _(ExpandableCard, PaperCard)_
 - **Timeline** — `.timeline` / `.entry`: left rail + green ring-nodes, right-aligned tabular dates. The rail is a **softened accent** (`rgba(70,162,71,.45)`) so the line reads on cream while the full-accent ring-nodes lead. _(global.css)_
 - **"Present" dot** — entries whose period ends in `Present` (rendered in Experience / Leadership / Education) get a small **breathing green dot** after the date (`.present-dot`), echoing the hero availability ping. `aria-hidden` (the word "Present" carries the meaning); reduced-motion holds it solid. _(global.css)_
-- **Section headers** — `.section-title` eyebrow; `.section-title--feature` for the featured headline. _(global.css)_
+- **Section headers** — `.section-title`; `.section-title--feature` for the featured headline. _(global.css)_
 - **Navigation** — themed dropdown groups: `.nav-group` / `.nav-trigger` / `.nav-menu`. One menu open at a time; hover + click + keyboard; inline-expanded in the mobile drawer; scroll-spy highlights the active section and its parent group. _(BaseLayout)_
 - **Language pills** — CEFR-level treatment; the chip quality bar to match. _(Skills)_
 - **Skill bars** — thin green fill that animates from empty on scroll-in. _(SkillBar)_
 - **Quote blocks** — `.about-quote`: italic, green left rule. _(About)_
 - **Lightbox** — images in `.project-thumb`, `.project-body`, `.paper-body`, `.role-hero`/`.role-figure`, or any element with `data-zoom-src`, open enlarged (not full-screen); dismiss via close button, backdrop, or Escape. _(BaseLayout)_
-- **Scroll-progress bar** + **back-to-top** button — fixed chrome.
+- **Back-to-top** button — fixed chrome. (The scroll-progress bar was removed in the unslop pass.)
 - **Focus ring** — `:focus-visible`: a 2px `--color-accent-dark` outline plus a cream `box-shadow` halo so the indicator reads on cream bands, white cards and green buttons alike. The lightbox returns focus to its opener on close. _(global.css, BaseLayout)_
 - **Print** — `@media print` collapses the site into a clean one-page CV: chrome hidden, the decorative green field + hero scale neutralized, external-link URLs printed inline, a print-only contact header shown, and `break-inside: avoid` so entries never split. _(global.css)_ _(BaseLayout)_
 
@@ -138,14 +138,12 @@ Reuse these rather than inventing new patterns. (File in parentheses.)
 
 All motion is **gated by `prefers-reduced-motion`** (reduced-motion visitors get the final state immediately) and kept subtle.
 
-- **Scroll-reveal:** sections fade and rise in (`0.4s`), with a staggered cascade for cards and timeline entries (`0.35s`, delays `0.05–0.25s`). Gated by the JS-added `.reveal-on` class (off for no-JS / reduced-motion).
-- **Hero entrance:** children stagger in on load; on wider screens the hero `.hero-inner` starts at **~120%** and eases to **100%** as you scroll the first screen (transform-only; overflow clipped; ≥768px only).
+- **Hero entrance:** the hero's children stagger in once on load, gated by the JS-added `.reveal-on` class (off for no-JS / reduced-motion). Sections, cards and skill bars no longer animate on scroll.
 - **Breathing portrait halo:** `hero-glow` pulses the halo's opacity (`0.5 → 1`) and scale (`1 → 1.08`) on a calm **5s** loop. Opacity/transform only.
 - **Availability + "Present" pings:** the hero "open to work" dot pulses an expanding ring (`hero-pulse`, **2.5s**) over a steady glow; the timeline "Present" dots breathe (`present-breathe`, **2.6s**).
 - **Card expand (FLIP):** when an ExpandableCard `<details>` toggles, neighbours **glide** to their new positions via a transform-only FLIP (measure → invert → play), so nothing reflows per-frame. Bails under reduced-motion (instant native toggle).
 - **Cross-page wordmark morph:** the header wordmark carries `transition:name="brand-wordmark"`, so Astro's ClientRouter morphs it in place between pages (View Transitions). ClientRouter disables it under reduced-motion; a belt-and-braces `::view-transition-group(*){animation:none}` backs it up.
-- **Skill bars:** fill from empty when Skills scrolls into view.
-- **Hover:** cards and buttons lift slightly; links shift to the brighter green and underline on hover/focus.
+- **Hover:** cards change border colour only; buttons and links change colour; links underline on hover/focus.
 
 Every looping/keyframed effect explicitly holds a sensible static state, and the global `@media (prefers-reduced-motion: reduce)` block zeroes animation/transition durations as a backstop.
 
@@ -178,8 +176,8 @@ First person, concise, concrete, honest. Sentence case. No filler or hype. Sourc
 - Introduce a second accent hue.
 - Use emoji as icons.
 - Hard-code colors, spacing, or radii.
-- Add loud or scroll-jacking animation.
-- Set uppercase labels without wide tracking.
+- Add loud or scroll-jacking animation, or hover lifts on cards.
+- Use uppercase tracked labels or badges; headings and badges are sentence case.
 
 ---
 
@@ -195,3 +193,9 @@ First person, concise, concrete, honest. Sentence case. No filler or hype. Sourc
 | Logo / favicon | [`public/favicon.svg`](public/favicon.svg), `public/favicon.ico` |
 | Social / share image | `public/og-image.png` — regenerate with `npm run og` ([`scripts/generate-og.mjs`](scripts/generate-og.mjs)) |
 | Fonts (CMU, OFL) | [`public/fonts/`](public/fonts/) |
+
+---
+
+## 12. Credits
+
+The 2026-11 polish pass (sentence-case headings and badges, no greeting eyebrow, a two-button hero, no scroll-triggered motion or card hover lifts) applied the sign list from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The green glow, pulsing availability and "Present" dots, Computer Modern type and italics are deliberate exceptions.
