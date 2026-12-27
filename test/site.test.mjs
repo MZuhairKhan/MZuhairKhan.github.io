@@ -89,3 +89,19 @@ test('hero has exactly two buttons', () => {
 test('hero has no greeting eyebrow', () => {
   assert.ok(!read('index.html').includes("Hello, I'm"));
 });
+
+test('Cloudflare beacon is on every page exactly once', () => {
+  for (const file of pages) {
+    const count = (readFileSync(file, 'utf8').match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) ?? []).length;
+    assert.equal(count, 1, file);
+  }
+});
+
+test('every page says that visits are counted', () => {
+  for (const file of pages) {
+    assert.ok(
+      readFileSync(file, 'utf8').includes('Visits are counted with Cloudflare Web Analytics, without cookies.'),
+      file,
+    );
+  }
+});

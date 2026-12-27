@@ -135,6 +135,11 @@ const personLd = {
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(personLd)} />
 
+    {/* Cloudflare Web Analytics: cookieless. In <head> so ClientRouter keeps one persistent script. */}
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "30163e6f4c2847138a9c86b6e34ac500"}'></script>
+    )}
+
     {/* Per-page <head> extras (e.g. Google Scholar citation_* meta, entity JSON-LD). */}
     <slot name="head" />
   </head>
@@ -183,6 +188,7 @@ const personLd = {
         <p class="muted small">
           © {new Date().getFullYear()} {profile.fullName} · Updated <time datetime={buildIso}>{buildDate}</time>. Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>.
         </p>
+        <p class="muted small">Visits are counted with Cloudflare Web Analytics, without cookies.</p>
       </div>
     </footer>
 
